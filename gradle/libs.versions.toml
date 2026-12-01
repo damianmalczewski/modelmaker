@@ -16,7 +16,7 @@ nmcp = "1.6.2"
 nullaway = "0.14.4"
 plugin-compatibility = "1.1.0"
 plugin-publish = "2.2.1"
-spotless = "8.11.0"
+spotless = "8.12.0"
 
 [plugins]
 errorprone = { id = "net.ltgt.errorprone", version.ref = "errorprone-plugin" }
