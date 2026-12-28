@@ -18,13 +18,17 @@ on:
     branches:
       - "main"
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build:
     name: Build (Java ${{ matrix.java }})
     strategy:
       fail-fast: false
       matrix:
-        java: [17, 21, 25]
+        java: [ 17, 21, 25 ]
     runs-on: ubuntu-latest
     permissions:
       contents: read
