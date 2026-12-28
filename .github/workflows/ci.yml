@@ -5,7 +5,6 @@ on:
   push:
     branches:
       - "main"
-      - "release-*"
     paths:
       - "!examples/**"
       - ".github/workflows/ci.yml"
@@ -18,9 +17,6 @@ on:
   pull_request:
     branches:
       - "main"
-      - "release-*"
-  schedule:
-    - cron: "0 3 * * 0"  # Weekly on Sundays at 3 AM UTC
 
 jobs:
   build:
@@ -47,11 +43,7 @@ jobs:
 
       - name: Run Gradle Build
         env:
-          GRADLE_OPTS: >-
-            -Dorg.gradle.configuration-cache=false
-            -Dorg.gradle.daemon=false
-            -Dorg.gradle.parallel=false
-            -Dorg.gradle.workers.max=1
+          GRADLE_OPTS: -Dorg.gradle.workers.max=1
         run: |
           if [ "${{ matrix.java }}" -ge 21 ]; then
             ./gradlew build

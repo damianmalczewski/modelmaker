@@ -4,7 +4,6 @@ on:
   push:
     branches:
       - "main"
-      - "release-*"
     paths:
       - "!examples/**"
       - ".github/workflows/gradle-dependency-submission.yml"
@@ -33,10 +32,6 @@ jobs:
       - name: Generate and submit dependency graph
         uses: gradle/actions/dependency-submission@v6
         env:
-          GRADLE_OPTS: >-
-            -Dorg.gradle.configuration-cache=false
-            -Dorg.gradle.daemon=false
-            -Dorg.gradle.parallel=false
-            -Dorg.gradle.workers.max=1
+          GRADLE_OPTS: -Dorg.gradle.workers.max=1
         with:
           dependency-graph-exclude-configurations: ".*[Tt]est(Compile|Runtime)Classpath"
